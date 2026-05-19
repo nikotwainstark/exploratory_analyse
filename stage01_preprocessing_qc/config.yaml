@@ -1,0 +1,45 @@
+# Stage 01 — Preprocessing QC + binary partition (Track A)
+
+output_dir: outputs
+
+# Which preprocessing build to read. Registered in _lib/datasets.py.
+# Switch to trial2 / trial1 / raw for sensitivity by adding entries there.
+dataset: trial3
+
+# ---------------------------------------------------------------------------
+# Spatial downsampling factors. ds=4 is canonical / headline; others are
+# sensitivity supplement. ds=1 writes into outputs/raw/; ds>1 writes into
+# outputs/ds<N>/.
+# ---------------------------------------------------------------------------
+ds_factors: [1, 2, 4, 8]
+
+# ---------------------------------------------------------------------------
+# Cohort summary plots
+# ---------------------------------------------------------------------------
+od_hist_edges: [0.0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.75, 1.0, 2.0]
+min_epi_pixels_warn: 50
+
+# ---------------------------------------------------------------------------
+# Vector output for axis-rich figures (sharp at any zoom)
+# ---------------------------------------------------------------------------
+vector_summary_figures: true
+
+# ---------------------------------------------------------------------------
+# Per-patient spatial envelopes (Track A bins drawn as filled regions)
+# ---------------------------------------------------------------------------
+draw_envelope_figures: true
+sensitivity_iso_levels: [0.15, 0.20, 0.30]
+envelope_format: pdf
+
+# ---------------------------------------------------------------------------
+# Per-patient binary mean-spectra grid + pooled + PCA on means
+# ---------------------------------------------------------------------------
+draw_spectra_figures: true
+
+# Stratified-by-core reservoir sampling per (patient, class) cell.
+# 5000 = total cap per cell; each contributing core gets quota = 5000 // k_pb.
+sample_pixels_per_bin: 5000
+
+# Pixel-cloud PCA: how many sampled pixels per (patient, class) cell to draw
+# as individual scatter points. Each bin gets a 95% data-containment ellipse.
+pca_cloud_pixels_per_bin: 200

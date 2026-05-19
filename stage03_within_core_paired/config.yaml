@@ -1,0 +1,41 @@
+# Stage 03 — within-core paired spectral signature (L1, Track A + B)
+
+output_dir: outputs
+
+# Preprocessing build. Registered in _lib/datasets.py.
+dataset: trial3
+
+# Spatial downsampling. ds=2 is headline; ds=4 is the sensitivity supplement.
+# interactive.py uses a single editable `ds`; run.py will loop this list.
+ds_factors: [2, 4]
+
+# ---------------------------------------------------------------------------
+# Track A — binary paired contrast (neg vs high OD).
+#
+# OD caps. Leave null (~) to use the protocol defaults from _lib/constants.py
+# (OD_NEG_HI / OD_HIGH_LO); set a number here to override for an ablation.
+od_neg_cap: ~        # OD < this => neg     (default: constants.OD_NEG_HI = 0.05)
+od_high_floor: ~     # OD >= this => high   (default: constants.OD_HIGH_LO = 0.25)
+#
+# A core is eligible only if it has at least this many pixels in BOTH classes,
+# so per-band Cohen d is not computed on a handful of pixels.
+# ---------------------------------------------------------------------------
+min_pixels_per_class: 500
+
+# ---------------------------------------------------------------------------
+# Track B — continuous within-core OD. A core needs at least this many valid
+# epithelial pixels to get a per-band Spearman rho.
+# ---------------------------------------------------------------------------
+min_pixels_trackB: 500
+
+# The forest plot averages each core's effect over every band range in
+# _lib/constants.py::BAND_ANNOTATIONS (Lipid C=O, Amide I/II/III, Phosphate II,
+# PO/Glycogen, C-O carbohydrate) — no config needed.
+
+# Representative cores for the per-core inspection panels. Empty => auto-pick
+# the eligible cores with the most paired pixels.
+representative_cores: []
+n_representative: 5
+
+# Vector PDF output for all figures.
+vector_figures: true

@@ -1,0 +1,30 @@
+# Stage 02 — Descriptive quartile partition (data-driven view)
+
+output_dir: outputs
+
+# Which preprocessing build to read. Registered in _lib/datasets.py.
+dataset: trial3
+
+# ---------------------------------------------------------------------------
+# Spatial downsampling factors. ds=4 is canonical / headline (matches NN
+# trial3 training scale + regional-hypoxia rationale). Others are sensitivity
+# supplement. ds=1 writes into outputs/raw/; ds>1 into outputs/ds<N>/.
+# Quartile cutoffs are recomputed *per ds* — spatial averaging changes the
+# OD distribution and therefore the percentiles.
+# ---------------------------------------------------------------------------
+ds_factors: [1, 2, 4, 8]
+
+# Vector PDF output for all figures.
+vector_figures: true
+
+# Per-patient spatial envelope (Q1..Q4 filled regions, one colour per quartile).
+draw_envelope_figures: true
+envelope_format: pdf
+
+# Stratified-by-core reservoir sampling per (patient, quartile) cell.
+# 5000 = total cap per cell; each contributing core gets quota = 5000 // k_pb.
+sample_pixels_per_bin: 5000
+
+# Pixel-cloud PCA: how many sampled pixels per (patient, quartile) cell to draw
+# as individual scatter points. Each bin gets a 95% data-containment ellipse.
+pca_cloud_pixels_per_bin: 200

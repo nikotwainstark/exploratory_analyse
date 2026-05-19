@@ -1,0 +1,25 @@
+# Stage 01 — ablation 1: raised binary thresholds
+#
+# Identical pipeline to stage01_preprocessing_qc; ONLY the two OD cutoffs
+# below differ. Tests whether the Track A binary contrast depends on the
+# protocol 0.05 / 0.25 cutoffs (wider bins => larger, less edge-dominated
+# regions). Outputs land in this folder's outputs/.
+
+output_dir: outputs
+dataset: trial3
+ds_factors: [1, 2, 4, 8]
+
+# ---- ablation: the two thresholds under test ----
+od_neg_cap: 0.10      # OD < this => neg    (protocol stage01: 0.05)
+od_high_floor: 0.30   # OD >= this => high  (protocol stage01: 0.25)
+
+# ---- everything below is unchanged from stage01_preprocessing_qc ----
+od_hist_edges: [0.0, 0.02, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.75, 1.0, 2.0]
+min_epi_pixels_warn: 50
+vector_summary_figures: true
+draw_envelope_figures: true
+sensitivity_iso_levels: [0.15, 0.20, 0.25]
+envelope_format: pdf
+draw_spectra_figures: true
+sample_pixels_per_bin: 5000
+pca_cloud_pixels_per_bin: 200
